@@ -6,6 +6,13 @@
 <title>My College Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Patrick+Hand&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+  font-family: "SephoraAndHayden";
+  src: url("./SephoraAndHayden.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
   :root {
     --navy: #142850;
     --navy-light: #27496d;
@@ -131,19 +138,19 @@
   h2 { font-size: 32px; }
 
   /* Taped note subtitle */
-  .subtitle {
-    position: relative;
-    display: inline-block;
-    margin: 12px 0 22px;
-    padding: 6px 14px;
-    background: var(--white);
-    border: 2px solid var(--ink);
-    box-shadow: 3px 3px 0 var(--navy-light);
-    font-family: "Patrick Hand", cursive;
-    font-size: 19px;
-    color: var(--navy);
-    transform: rotate(1.5deg);
-  }
+.subtitle {
+  position: relative;
+  display: inline-block;
+  margin: 12px 0 22px;
+  padding: 6px 14px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--navy-light);
+  font-family: "SephoraAndHayden", "Patrick Hand", cursive;
+  font-size: 20px;
+  color: var(--navy);
+  transform: rotate(1.5deg);
+}
   .subtitle::before {
     content: "";
     position: absolute;

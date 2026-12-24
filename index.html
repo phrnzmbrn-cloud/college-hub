@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Hub • Saint Louis University</title>
+  <title>College Hub • Saint Louis University</title>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Patrick+Hand&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
   <style>
     @font-face {
@@ -30,112 +30,86 @@
       --low-bg: #ebf4ff;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 28px 16px 64px;
+      padding: 24px 16px 56px 40px;
       color: var(--ink);
       font-family: "Quicksand", sans-serif;
       background-color: var(--bg);
       background-image:
         linear-gradient(to right, var(--grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
-        repeating-linear-gradient(
-          to bottom,
-          transparent 0,
-          transparent 24px,
-          rgba(20, 40, 80, 0.05) 25px
-        );
-      background-size: 20px 20px, 20px 20px, 100% 25px;
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 20px 20px;
       min-height: 100vh;
     }
 
-    .notebook {
-      position: relative;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 36px 28px 40px 54px;
-      background: var(--white);
-      border: 3px solid var(--navy);
-      box-shadow: 10px 10px 0 var(--navy);
-    }
-
+    /* Slim spiral rings directly on the grid */
     .spiral {
-      position: absolute;
-      top: 18px;
-      bottom: 18px;
-      left: 14px;
-      width: 18px;
+      position: fixed;
+      top: 16px;
+      bottom: 16px;
+      left: 8px;
+      width: 12px;
       background-image: repeating-linear-gradient(
         to bottom,
         var(--navy) 0,
-        var(--navy) 8px,
-        transparent 8px,
-        transparent 28px
+        var(--navy) 5px,
+        transparent 5px,
+        transparent 22px
       );
-      border-radius: 9px;
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 20;
     }
 
-    section {
-      display: none;
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
     }
 
-    section.active,
-    section:target {
-      display: block;
-    }
-
-    body:has(section:target) #home:not(:target) {
-      display: none;
-    }
+    section { display: none; }
+    section.active, section:target { display: block; }
+    body:has(section:target) #home:not(:target) { display: none; }
 
     .hero {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .header-box {
       display: inline-block;
-      padding: 10px 22px;
+      padding: 8px 20px;
       background: var(--navy);
       color: var(--white);
       border: 2.5px solid var(--ink);
-      box-shadow: 6px 6px 0 var(--accent);
+      box-shadow: 5px 5px 0 var(--accent);
       transform: rotate(-1.5deg);
     }
 
     h1, h2 {
       margin: 0;
       font-family: "Anton", sans-serif;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
     }
 
-    h1 {
-      font-size: 36px;
-      line-height: 1.05;
-    }
-
-    h2 {
-      font-size: 26px;
-      line-height: 1.1;
-    }
+    h1 { font-size: 34px; line-height: 1.05; }
+    h2 { font-size: 24px; line-height: 1.1; }
 
     .subtitle {
       display: inline-block;
-      margin-top: 14px;
-      padding: 8px 20px;
+      margin-top: 12px;
+      padding: 7px 18px;
       background: var(--white);
       border: 2.5px solid var(--ink);
       box-shadow: 4px 4px 0 var(--navy-light);
       font-family: "SephoraAndHayden", "Patrick Hand", cursive;
-      font-size: 26px;
+      font-size: 24px;
       color: var(--navy);
       transform: rotate(1deg);
     }
@@ -143,8 +117,7 @@
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px 20px;
-      margin-bottom: 20px;
+      gap: 16px;
     }
 
     .nav-card {
@@ -153,7 +126,7 @@
       align-items: center;
       justify-content: center;
       min-height: 76px;
-      padding: 14px 18px;
+      padding: 14px 16px;
       background: var(--white);
       color: var(--navy);
       border: 2.5px solid var(--ink);
@@ -161,15 +134,9 @@
       text-decoration: none;
       font-family: "Anton", sans-serif;
       font-size: 22px;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
       overflow: hidden;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-
-    .nav-card:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 6px 6px 0 var(--navy);
     }
 
     .nav-card img.btn-art {
@@ -182,43 +149,51 @@
       pointer-events: none;
     }
 
-    .nav-card span {
-      position: relative;
-      z-index: 1;
-    }
+    .nav-card span { position: relative; z-index: 1; }
 
-    .btn {
-      display: block;
-      width: 100%;
-      margin-top: 16px;
-      padding: 16px 18px;
-      background: var(--white);
-      color: var(--navy);
+    /* Separate Countdowns box below main buttons */
+    .countdown-panel {
+      margin-top: 24px;
+      padding: 18px 16px 20px;
+      background: rgba(255, 255, 255, 0.72);
       border: 2.5px solid var(--ink);
       box-shadow: 5px 5px 0 var(--navy);
-      text-align: center;
-      text-decoration: none;
-      font-family: "Anton", sans-serif;
-      font-size: 21px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      cursor: pointer;
     }
 
-    .btn.back {
-      margin-top: 24px;
+    .panel-title-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .panel-title-img {
+      max-height: 44px;
+      max-width: 100%;
+      display: block;
+    }
+
+    .panel-title-fallback {
+      display: inline-block;
+      padding: 4px 14px;
       background: var(--accent);
+      color: var(--navy);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--navy);
+      font-family: "Anton", sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      transform: rotate(-1deg);
     }
 
     .countdowns {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 24px;
+      gap: 12px;
     }
 
     .count {
-      padding: 16px 12px;
+      padding: 14px 10px;
       background: var(--white);
       border: 2.5px solid var(--ink);
       box-shadow: 4px 4px 0 var(--navy);
@@ -228,23 +203,42 @@
     .count b {
       display: block;
       font-family: "Anton", sans-serif;
-      font-size: 32px;
+      font-size: 30px;
       line-height: 1.05;
       color: var(--navy);
     }
 
     .count span {
       display: block;
-      margin-top: 6px;
-      font-size: 15px;
+      margin-top: 5px;
+      font-size: 14px;
       font-weight: 700;
     }
 
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--white);
+      color: var(--navy);
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--navy);
+      text-align: center;
+      text-decoration: none;
+      font-family: "Anton", sans-serif;
+      font-size: 19px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn.back { margin-top: 20px; background: var(--accent); }
+
     .overview-img {
       width: 100%;
-      margin-top: 18px;
+      margin-top: 16px;
       border: 2.5px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--navy);
+      box-shadow: 4px 4px 0 var(--navy);
       cursor: zoom-in;
     }
 
@@ -258,33 +252,25 @@
       justify-content: center;
       padding: 16px;
     }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: 100%;
-      max-height: 90vh;
-      border: 3px solid var(--white);
-    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 90vh; border: 3px solid var(--white); }
 
     .todo-row {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-top: 18px;
+      gap: 8px;
+      margin-top: 16px;
     }
 
     .todo-controls {
       display: grid;
       grid-template-columns: 1fr 1fr auto;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 8px;
+      margin-top: 8px;
     }
 
     input, select {
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 2.5px solid var(--ink);
       background: var(--white);
       color: var(--ink);
@@ -305,38 +291,27 @@
     ul.todo-list {
       list-style: none;
       padding: 0;
-      margin: 18px 0 0;
+      margin: 16px 0 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     ul.todo-list li {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 10px;
+      padding: 11px 13px;
       background: var(--white);
       border: 2.5px solid var(--ink);
-      border-left-width: 10px;
+      border-left-width: 9px;
       box-shadow: 3px 3px 0 var(--navy);
     }
 
-    li.prio-high {
-      border-left-color: var(--high);
-      background: var(--high-bg);
-    }
-
-    li.prio-med {
-      border-left-color: var(--med);
-      background: var(--med-bg);
-    }
-
-    li.prio-low {
-      border-left-color: var(--low);
-      background: var(--low-bg);
-    }
+    li.prio-high { border-left-color: var(--high); background: var(--high-bg); }
+    li.prio-med { border-left-color: var(--med); background: var(--med-bg); }
+    li.prio-low { border-left-color: var(--low); background: var(--low-bg); }
 
     .prio-badge {
       display: inline-block;
@@ -345,46 +320,30 @@
       border: 1.5px solid var(--ink);
       font-family: "Anton", sans-serif;
       font-size: 12px;
-      text-transform: uppercase;
       background: var(--white);
     }
 
-    li.done span.task-text {
-      text-decoration: line-through;
-      opacity: 0.6;
-    }
+    li.done span.task-text { text-decoration: line-through; opacity: 0.6; }
 
-    @media (max-width: 600px) {
-      .notebook {
-        padding: 26px 16px 30px 42px;
-      }
-
-      .menu-grid,
-      .countdowns {
-        grid-template-columns: 1fr;
-      }
-
-      .todo-controls {
-        grid-template-columns: 1fr;
-      }
-
-      h1 {
-        font-size: 30px;
-      }
-
-      .subtitle {
-        font-size: 22px;
-      }
+    @media (max-width: 560px) {
+      body { padding: 16px 12px 44px 26px; }
+      .spiral { width: 8px; left: 6px; }
+      .menu-grid { gap: 12px; }
+      .nav-card { min-height: 64px; font-size: 18px; }
+      .countdowns { grid-template-columns: 1fr; gap: 10px; }
+      .todo-controls { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+      .subtitle { font-size: 20px; }
     }
   </style>
 </head>
 <body>
-  <main class="notebook">
-    <div class="spiral" aria-hidden="true"></div>
+  <div class="spiral" aria-hidden="true"></div>
 
+  <main class="page">
     <section id="home" class="active">
       <div class="hero">
-        <div class="header-box"><h1>Student Hub</h1></div>
+        <div class="header-box"><h1>College Hub</h1></div>
         <div class="subtitle">Year 1, Sem 2 • Saint Louis University</div>
       </div>
 
@@ -407,16 +366,25 @@
         </a>
       </div>
 
-      <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">SLU Class Portal</a>
-      <a class="btn" id="gcal-link" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener">Open Google Calendar</a>
-
-      <div class="countdowns" id="countdowns"></div>
+      <div class="countdown-panel">
+        <div class="panel-title-wrap">
+          <img
+            class="panel-title-img"
+            src="./title-countdowns.png"
+            alt="Exam Clock"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          >
+          <span class="panel-title-fallback">Exam Clock</span>
+        </div>
+        <div class="countdowns" id="countdowns"></div>
+      </div>
     </section>
 
     <section id="courses">
-      <div class="header-box"><h2>Courses & Notes</h2></div>
+      <div class="header-box"><h2>Courses &amp; Notes</h2></div>
       <img class="overview-img" src="./courses-overview.png" alt="Courses Overview" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
-      <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">Open SLU Class Portal</a>
+      <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">SLU Class Portal</a>
       <a class="btn back" href="#home">Back to Menu</a>
     </section>
 
@@ -448,7 +416,7 @@
 
     <section id="photos">
       <div class="header-box"><h2>Photo Diary</h2></div>
-      <p style="margin-top:16px;">On hold for now—your notebook hub is ready whenever you want to wire up your folder links.</p>
+      <p style="margin-top:16px;">On hold for now—your hub is ready whenever you want to wire up your folder links.</p>
       <a class="btn back" href="#home">Back to Menu</a>
     </section>
   </main>
@@ -459,7 +427,7 @@
 
   <script>
     const GOOGLE_CALENDAR_CID_URL = "https://calendar.google.com/calendar/";
-    document.querySelectorAll("#gcal-link, #gcal-link-sub").forEach(a => a.href = GOOGLE_CALENDAR_CID_URL);
+    document.querySelectorAll("#gcal-link-sub").forEach(a => a.href = GOOGLE_CALENDAR_CID_URL);
 
     function openLightbox(src) {
       document.getElementById("lightbox-img").src = src;
@@ -474,9 +442,7 @@
     const PRIO_LABEL = { high: "High", med: "Med", low: "Low" };
     let todos = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 
-    function saveTodos() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
-    }
+    function saveTodos() { localStorage.setItem(STORAGE_KEY, JSON.stringify(todos)); }
 
     function renderTodos() {
       const list = document.getElementById("todo-list");
@@ -508,17 +474,8 @@
       renderTodos();
     }
 
-    function toggleTodo(i) {
-      todos[i].done = !todos[i].done;
-      saveTodos();
-      renderTodos();
-    }
-
-    function deleteTodo(i) {
-      todos.splice(i, 1);
-      saveTodos();
-      renderTodos();
-    }
+    function toggleTodo(i) { todos[i].done = !todos[i].done; saveTodos(); renderTodos(); }
+    function deleteTodo(i) { todos.splice(i, 1); saveTodos(); renderTodos(); }
 
     function sortTodos() {
       todos.sort((a, b) => {
@@ -535,9 +492,9 @@
     }
 
     const TARGETS = [
-      { label: "Prelims", date: "2027-02-15" },
-      { label: "Finals Week", date: "2027-05-15" },
-      { label: "Sem Break", date: "2027-06-01" }
+      { label: "Prelims", date: "2027-02-16" },
+      { label: "Midterms", date: "2027-04-05" },
+      { label: "Finals Week", date: "2027-05-17" }
     ];
     const cdBox = document.getElementById("countdowns");
     const now = new Date();

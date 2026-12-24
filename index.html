@@ -260,14 +260,17 @@
     margin-top: 22px;
   }
 
-  /* Schedule frame */
-  #schedule img {
+  /* Full-screen mobile overview images (Courses & Schedule) */
+  .overview-img {
     display: block;
-    width: 100%;
-    border: 8px solid var(--cream);
-    border-radius: 4px;
+    width: calc(100% + 36px);   /* stretches to the edges of the card */
+    margin: -20px -18px 18px;   /* removes top/side padding so it fills the screen */
+    max-height: 85vh;           /* about the height of your phone screen */
+    object-fit: cover;
+    object-position: top center;
+    border-bottom: 4px solid var(--pink);
+    border-radius: 0 0 8px 8px;
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
-    margin-bottom: 14px;
   }
 
   /* To-do list */
@@ -359,16 +362,18 @@
 </section>
 
 <section id="courses">
-  <div class="ribbon-wrap"><div class="ribbon"><h2>Courses</h2></div></div>
-  <!-- Replace each PASTE-LINK-HERE with your own link -->
+  <img class="overview-img" src="courses-overview.png" alt="Class Info overview">
+  <!-- Scroll down to see these buttons -->
   <a class="btn" href="PASTE-LINK-HERE">Notes &amp; Syllabi</a>
   <a class="btn" href="PASTE-LINK-HERE">Class Portal</a>
   <a class="btn back" href="#home">Back to Menu</a>
 </section>
 
 <section id="schedule">
-  <div class="ribbon-wrap"><div class="ribbon"><h2>My Schedule</h2></div></div>
-  <a href="https://calendar.google.com"><img src="schedule.png" alt="My class schedule"></a>
+  <a href="https://calendar.google.com">
+    <img class="overview-img" src="schedule.png" alt="My class schedule">
+  </a>
+  <!-- Scroll down to see these buttons -->
   <a class="btn" href="https://calendar.google.com">Open Google Calendar</a>
   <a class="btn back" href="#home">Back to Menu</a>
 </section>

@@ -150,4 +150,406 @@
     .nav-card {
       position: relative;
       display: flex;
-      align
+      align-items: center;
+      justify-content: center;
+      min-height: 76px;
+      padding: 14px 18px;
+      background: var(--white);
+      color: var(--navy);
+      border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--navy);
+      text-decoration: none;
+      font-family: "Anton", sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      overflow: hidden;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .nav-card:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0 var(--navy);
+    }
+
+    .nav-card img.btn-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .nav-card span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 16px;
+      padding: 16px 18px;
+      background: var(--white);
+      color: var(--navy);
+      border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--navy);
+      text-align: center;
+      text-decoration: none;
+      font-family: "Anton", sans-serif;
+      font-size: 21px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+    }
+
+    .btn.back {
+      margin-top: 24px;
+      background: var(--accent);
+    }
+
+    .countdowns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .count {
+      padding: 16px 12px;
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--navy);
+      text-align: center;
+    }
+
+    .count b {
+      display: block;
+      font-family: "Anton", sans-serif;
+      font-size: 32px;
+      line-height: 1.05;
+      color: var(--navy);
+    }
+
+    .count span {
+      display: block;
+      margin-top: 6px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .overview-img {
+      width: 100%;
+      margin-top: 18px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--navy);
+      cursor: zoom-in;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10, 20, 40, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border: 3px solid var(--white);
+    }
+
+    .todo-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .todo-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    input, select {
+      padding: 11px 12px;
+      border: 2.5px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+    }
+
+    button.add-btn, li button {
+      padding: 10px 14px;
+      border: 2.5px solid var(--ink);
+      background: var(--navy);
+      color: var(--white);
+      font-family: "Anton", sans-serif;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    ul.todo-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    ul.todo-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-left-width: 10px;
+      box-shadow: 3px 3px 0 var(--navy);
+    }
+
+    li.prio-high {
+      border-left-color: var(--high);
+      background: var(--high-bg);
+    }
+
+    li.prio-med {
+      border-left-color: var(--med);
+      background: var(--med-bg);
+    }
+
+    li.prio-low {
+      border-left-color: var(--low);
+      background: var(--low-bg);
+    }
+
+    .prio-badge {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 2px 7px;
+      border: 1.5px solid var(--ink);
+      font-family: "Anton", sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      background: var(--white);
+    }
+
+    li.done span.task-text {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 600px) {
+      .notebook {
+        padding: 26px 16px 30px 42px;
+      }
+
+      .menu-grid,
+      .countdowns {
+        grid-template-columns: 1fr;
+      }
+
+      .todo-controls {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .subtitle {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="notebook">
+    <div class="spiral" aria-hidden="true"></div>
+
+    <section id="home" class="active">
+      <div class="hero">
+        <div class="header-box"><h1>Student Hub</h1></div>
+        <div class="subtitle">Year 1, Sem 2 • Saint Louis University</div>
+      </div>
+
+      <div class="menu-grid">
+        <a class="nav-card" href="#courses">
+          <img class="btn-art" src="./btn-courses.png" alt="" onerror="this.remove()">
+          <span>Courses</span>
+        </a>
+        <a class="nav-card" href="#schedule">
+          <img class="btn-art" src="./btn-schedule.png" alt="" onerror="this.remove()">
+          <span>Schedule</span>
+        </a>
+        <a class="nav-card" href="#todo">
+          <img class="btn-art" src="./btn-todo.png" alt="" onerror="this.remove()">
+          <span>To-Do</span>
+        </a>
+        <a class="nav-card" href="#photos">
+          <img class="btn-art" src="./btn-photos.png" alt="" onerror="this.remove()">
+          <span>Photos</span>
+        </a>
+      </div>
+
+      <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">SLU Class Portal</a>
+      <a class="btn" id="gcal-link" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener">Open Google Calendar</a>
+
+      <div class="countdowns" id="countdowns"></div>
+    </section>
+
+    <section id="courses">
+      <div class="header-box"><h2>Courses & Notes</h2></div>
+      <img class="overview-img" src="./courses-overview.png" alt="Courses Overview" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
+      <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">Open SLU Class Portal</a>
+      <a class="btn back" href="#home">Back to Menu</a>
+    </section>
+
+    <section id="schedule">
+      <div class="header-box"><h2>Schedule</h2></div>
+      <img class="overview-img" src="./schedule.png" alt="Schedule Overview" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
+      <a class="btn" id="gcal-link-sub" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener">Open Google Calendar</a>
+      <a class="btn back" href="#home">Back to Menu</a>
+    </section>
+
+    <section id="todo">
+      <div class="header-box"><h2>To-Do List</h2></div>
+      <div class="todo-row">
+        <input id="todo-input" type="text" placeholder="Add task or requirement...">
+        <button class="add-btn" type="button" onclick="addTodo()">Add</button>
+      </div>
+      <div class="todo-controls">
+        <input id="todo-due" type="date">
+        <select id="todo-prio">
+          <option value="high">High (Red)</option>
+          <option value="med" selected>Med (Amber)</option>
+          <option value="low">Low (Blue)</option>
+        </select>
+        <button class="add-btn" type="button" onclick="sortTodos()">Sort</button>
+      </div>
+      <ul class="todo-list" id="todo-list"></ul>
+      <a class="btn back" href="#home">Back to Menu</a>
+    </section>
+
+    <section id="photos">
+      <div class="header-box"><h2>Photo Diary</h2></div>
+      <p style="margin-top:16px;">On hold for now—your notebook hub is ready whenever you want to wire up your folder links.</p>
+      <a class="btn back" href="#home">Back to Menu</a>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Full-screen preview">
+  </div>
+
+  <script>
+    const GOOGLE_CALENDAR_CID_URL = "https://calendar.google.com/calendar/";
+    document.querySelectorAll("#gcal-link, #gcal-link-sub").forEach(a => a.href = GOOGLE_CALENDAR_CID_URL);
+
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    const STORAGE_KEY = "slu_hub_todos_v1";
+    const PRIO_RANK = { high: 0, med: 1, low: 2 };
+    const PRIO_LABEL = { high: "High", med: "Med", low: "Low" };
+    let todos = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    function saveTodos() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+    }
+
+    function renderTodos() {
+      const list = document.getElementById("todo-list");
+      list.innerHTML = "";
+      todos.forEach((t, i) => {
+        const prio = t.prio || "med";
+        const li = document.createElement("li");
+        li.className = `prio-${prio} ${t.done ? "done" : ""}`;
+        const meta = t.due ? ` (${t.due})` : "";
+        li.innerHTML = `
+          <span class="task-text" onclick="toggleTodo(${i})" style="cursor:pointer;">
+            <span class="prio-badge">${PRIO_LABEL[prio] || "Med"}</span>${escapeHtml(t.text)}${meta}
+          </span>
+          <button type="button" onclick="deleteTodo(${i})">Done</button>
+        `;
+        list.append(li);
+      });
+    }
+
+    function addTodo() {
+      const input = document.getElementById("todo-input");
+      const due = document.getElementById("todo-due").value;
+      const prio = document.getElementById("todo-prio").value;
+      const text = input.value.trim();
+      if (!text) return;
+      todos.push({ text, due, prio, done: false });
+      input.value = "";
+      saveTodos();
+      renderTodos();
+    }
+
+    function toggleTodo(i) {
+      todos[i].done = !todos[i].done;
+      saveTodos();
+      renderTodos();
+    }
+
+    function deleteTodo(i) {
+      todos.splice(i, 1);
+      saveTodos();
+      renderTodos();
+    }
+
+    function sortTodos() {
+      todos.sort((a, b) => {
+        const pDiff = (PRIO_RANK[a.prio] ?? 1) - (PRIO_RANK[b.prio] ?? 1);
+        if (pDiff !== 0) return pDiff;
+        return (a.due || "9999-99-99").localeCompare(b.due || "9999-99-99");
+      });
+      saveTodos();
+      renderTodos();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    const TARGETS = [
+      { label: "Prelims", date: "2027-02-15" },
+      { label: "Finals Week", date: "2027-05-15" },
+      { label: "Sem Break", date: "2027-06-01" }
+    ];
+    const cdBox = document.getElementById("countdowns");
+    const now = new Date();
+    TARGETS.forEach(item => {
+      const diff = Math.ceil((new Date(item.date + "T00:00:00") - now) / 86400000);
+      const div = document.createElement("div");
+      div.className = "count";
+      div.innerHTML = `<b>${diff > 0 ? diff + "d" : "Today"}</b><span>${item.label}</span>`;
+      cdBox.append(div);
+    });
+
+    renderTodos();
+  </script>
+</body>
+</html>

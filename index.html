@@ -23,8 +23,11 @@
       --white: #ffffff;
       --accent: #f3d26b;
       --high: #c93b2b;
+      --high-bg: #fdeceb;
       --med: #d18b1c;
+      --med-bg: #fff6e5;
       --low: #2b6cb0;
+      --low-bg: #ebf4ff;
     }
 
     * {
@@ -33,7 +36,7 @@
 
     body {
       margin: 0;
-      padding: 20px 14px 48px;
+      padding: 28px 16px 64px;
       color: var(--ink);
       font-family: "Quicksand", sans-serif;
       background-color: var(--bg);
@@ -52,28 +55,28 @@
 
     .notebook {
       position: relative;
-      max-width: 520px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 24px 18px 28px 34px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 2.5px solid var(--navy);
-      box-shadow: 7px 7px 0 var(--navy);
+      padding: 36px 28px 40px 54px;
+      background: var(--white);
+      border: 3px solid var(--navy);
+      box-shadow: 10px 10px 0 var(--navy);
     }
 
     .spiral {
       position: absolute;
-      top: 14px;
-      bottom: 14px;
-      left: 8px;
-      width: 16px;
+      top: 18px;
+      bottom: 18px;
+      left: 14px;
+      width: 18px;
       background-image: repeating-linear-gradient(
         to bottom,
         var(--navy) 0,
-        var(--navy) 6px,
-        transparent 6px,
-        transparent 22px
+        var(--navy) 8px,
+        transparent 8px,
+        transparent 28px
       );
-      border-radius: 8px;
+      border-radius: 9px;
     }
 
     section {
@@ -89,398 +92,62 @@
       display: none;
     }
 
-    .deco {
-      position: fixed;
-      pointer-events: none;
-      z-index: 1;
-      max-width: 96px;
-      opacity: 0.9;
-    }
-
-    .deco-1 {
-      top: 12px;
-      right: 12px;
-      transform: rotate(8deg);
-    }
-
-    .deco-2 {
-      bottom: 14px;
-      right: 14px;
-      transform: rotate(-9deg);
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 28px;
     }
 
     .header-box {
       display: inline-block;
-      padding: 8px 14px;
+      padding: 10px 22px;
       background: var(--navy);
       color: var(--white);
-      border: 2px solid var(--ink);
-      box-shadow: 4px 4px 0 var(--accent);
+      border: 2.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--accent);
       transform: rotate(-1.5deg);
     }
 
     h1, h2 {
       margin: 0;
       font-family: "Anton", sans-serif;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
     }
 
     h1 {
-      font-size: 30px;
+      font-size: 36px;
       line-height: 1.05;
     }
 
     h2 {
-      font-size: 23px;
+      font-size: 26px;
       line-height: 1.1;
     }
 
     .subtitle {
-      position: relative;
       display: inline-block;
-      margin: 12px 0 22px;
-      padding: 6px 14px;
+      margin-top: 14px;
+      padding: 8px 20px;
       background: var(--white);
-      border: 2px solid var(--ink);
-      box-shadow: 3px 3px 0 var(--navy-light);
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--navy-light);
       font-family: "SephoraAndHayden", "Patrick Hand", cursive;
-      font-size: 22px;
+      font-size: 26px;
       color: var(--navy);
-      transform: rotate(1.5deg);
+      transform: rotate(1deg);
     }
 
     .menu-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 20px;
+      margin-bottom: 20px;
     }
 
-    .img-btn {
+    .nav-card {
+      position: relative;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding: 8px;
-      background: var(--white);
-      border: 2px solid var(--ink);
-      box-shadow: 4px 4px 0 var(--navy);
-      text-decoration: none;
-      color: var(--navy);
-      font-family: "Anton", sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .img-btn img {
-      width: 100%;
-      height: 92px;
-      object-fit: cover;
-      border: 1.5px solid var(--ink);
-      display: block;
-    }
-
-    .btn {
-      display: block;
-      width: 100%;
-      margin-top: 10px;
-      padding: 11px 14px;
-      background: var(--white);
-      color: var(--navy);
-      border: 2px solid var(--ink);
-      box-shadow: 4px 4px 0 var(--navy);
-      text-align: center;
-      text-decoration: none;
-      font-family: "Anton", sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-    }
-
-    .btn.back {
-      margin-top: 18px;
-      background: var(--accent);
-    }
-
-    .overview-img {
-      width: 100%;
-      margin-top: 12px;
-      border: 2px solid var(--ink);
-      box-shadow: 4px 4px 0 var(--navy);
-      cursor: zoom-in;
-    }
-
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(10, 20, 40, 0.9);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: 100%;
-      max-height: 90vh;
-      border: 3px solid var(--white);
-    }
-
-    .todo-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .todo-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    input, select {
-      padding: 9px 10px;
-      border: 2px solid var(--ink);
-      background: var(--white);
-      color: var(--ink);
-      font-family: "Quicksand", sans-serif;
-      font-weight: 700;
-    }
-
-    button.add-btn, li button {
-      padding: 9px 12px;
-      border: 2px solid var(--ink);
-      background: var(--navy);
-      color: var(--white);
-      font-family: "Anton", sans-serif;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    ul.todo-list {
-      list-style: none;
-      padding: 0;
-      margin: 14px 0 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    ul.todo-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 10px;
-      background: var(--white);
-      border: 2px solid var(--ink);
-      border-left-width: 7px;
-    }
-
-    li.prio-high { border-left-color: var(--high); }
-    li.prio-med { border-left-color: var(--med); }
-    li.prio-low { border-left-color: var(--low); }
-    li.done span.task-text { text-decoration: line-through; opacity: 0.6; }
-
-    .countdowns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .count {
-      padding: 10px;
-      background: var(--white);
-      border: 2px solid var(--ink);
-      box-shadow: 3px 3px 0 var(--navy-light);
-      text-align: center;
-    }
-
-    .count b {
-      display: block;
-      font-family: "Anton", sans-serif;
-      font-size: 24px;
-      color: var(--navy);
-    }
-  </style>
-</head>
-<body>
-  <img class="deco deco-1" src="./deco1.png" alt="" onerror="this.style.display='none'">
-  <img class="deco deco-2" src="./deco2.png" alt="" onerror="this.style.display='none'">
-
-  <main class="notebook">
-    <div class="spiral" aria-hidden="true"></div>
-
-    <section id="home" class="active">
-      <div class="header-box"><h1>Student Hub</h1></div>
-      <div class="subtitle">Year 1, Sem 2 • Saint Louis University</div>
-
-      <div class="menu-grid">
-        <a class="img-btn" href="#courses">
-          <img src="./btn-courses.png" alt="Courses" onerror="this.style.display='none'">
-          <span>Courses</span>
-        </a>
-        <a class="img-btn" href="#schedule">
-          <img src="./btn-schedule.png" alt="Schedule" onerror="this.style.display='none'">
-          <span>Schedule</span>
-        </a>
-        <a class="img-btn" href="#todo">
-          <img src="./btn-todo.png" alt="To-Do" onerror="this.style.display='none'">
-          <span>To-Do</span>
-        </a>
-        <a class="img-btn" href="#photos">
-          <img src="./btn-photos.png" alt="Photos" onerror="this.style.display='none'">
-          <span>Photos</span>
-        </a>
-      </div>
-
-      <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">SLU Class Portal</a>
-      <a class="btn" id="gcal-link" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener">Open Google Calendar</a>
-
-      <div class="countdowns" id="countdowns"></div>
-    </section>
-
-    <section id="courses">
-      <div class="header-box"><h2>Courses & Notes</h2></div>
-      <img class="overview-img" src="./courses-overview.png" alt="Courses Overview" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
-      <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">Open SLU Class Portal</a>
-      <a class="btn back" href="#home">Back to Menu</a>
-    </section>
-
-    <section id="schedule">
-      <div class="header-box"><h2>Schedule</h2></div>
-      <img class="overview-img" src="./schedule.png" alt="Schedule Overview" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
-      <a class="btn" id="gcal-link-sub" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener">Open Google Calendar</a>
-      <a class="btn back" href="#home">Back to Menu</a>
-    </section>
-
-    <section id="todo">
-      <div class="header-box"><h2>To-Do List</h2></div>
-      <div class="todo-row">
-        <input id="todo-input" type="text" placeholder="Add task or requirement...">
-        <button class="add-btn" type="button" onclick="addTodo()">Add</button>
-      </div>
-      <div class="todo-controls">
-        <input id="todo-due" type="date">
-        <select id="todo-prio">
-          <option value="high">High</option>
-          <option value="med" selected>Med</option>
-          <option value="low">Low</option>
-        </select>
-        <button class="add-btn" type="button" onclick="sortTodos()">Sort</button>
-      </div>
-      <ul class="todo-list" id="todo-list"></ul>
-      <a class="btn back" href="#home">Back to Menu</a>
-    </section>
-
-    <section id="photos">
-      <div class="header-box"><h2>Photo Diary</h2></div>
-      <p style="margin-top:12px;">On hold for now—your notebook hub is ready whenever you want to wire up your folder links.</p>
-      <a class="btn back" href="#home">Back to Menu</a>
-    </section>
-  </main>
-
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="Full-screen preview">
-  </div>
-
-  <script>
-    const GOOGLE_CALENDAR_CID_URL = "https://calendar.google.com/calendar/";
-    document.querySelectorAll("#gcal-link, #gcal-link-sub").forEach(a => a.href = GOOGLE_CALENDAR_CID_URL);
-
-    function openLightbox(src) {
-      document.getElementById("lightbox-img").src = src;
-      document.getElementById("lightbox").classList.add("open");
-    }
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
-    }
-
-    const STORAGE_KEY = "slu_hub_todos_v1";
-    const PRIO_RANK = { high: 0, med: 1, low: 2 };
-    let todos = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-
-    function saveTodos() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
-    }
-
-    function renderTodos() {
-      const list = document.getElementById("todo-list");
-      list.innerHTML = "";
-      todos.forEach((t, i) => {
-        const li = document.createElement("li");
-        li.className = `prio-${t.prio || "med"} ${t.done ? "done" : ""}`;
-        const meta = t.due ? ` (${t.due})` : "";
-        li.innerHTML = `
-          <span class="task-text" onclick="toggleTodo(${i})" style="cursor:pointer;">${escapeHtml(t.text)}${meta}</span>
-          <button type="button" onclick="deleteTodo(${i})">Done</button>
-        `;
-        list.append(li);
-      });
-    }
-
-    function addTodo() {
-      const input = document.getElementById("todo-input");
-      const due = document.getElementById("todo-due").value;
-      const prio = document.getElementById("todo-prio").value;
-      const text = input.value.trim();
-      if (!text) return;
-      todos.push({ text, due, prio, done: false });
-      input.value = "";
-      saveTodos();
-      renderTodos();
-    }
-
-    function toggleTodo(i) {
-      todos[i].done = !todos[i].done;
-      saveTodos();
-      renderTodos();
-    }
-
-    function deleteTodo(i) {
-      todos.splice(i, 1);
-      saveTodos();
-      renderTodos();
-    }
-
-    function sortTodos() {
-      todos.sort((a, b) => {
-        const pDiff = (PRIO_RANK[a.prio] ?? 1) - (PRIO_RANK[b.prio] ?? 1);
-        if (pDiff !== 0) return pDiff;
-        return (a.due || "9999-99-99").localeCompare(b.due || "9999-99-99");
-      });
-      saveTodos();
-      renderTodos();
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    const TARGETS = [
-      { label: "Finals Week", date: "2027-05-15" },
-      { label: "Sem Break", date: "2027-06-01" }
-    ];
-    const cdBox = document.getElementById("countdowns");
-    const now = new Date();
-    TARGETS.forEach(item => {
-      const diff = Math.ceil((new Date(item.date + "T00:00:00") - now) / 86400000);
-      const div = document.createElement("div");
-      div.className = "count";
-      div.innerHTML = `<b>${diff > 0 ? diff + "d" : "Today"}</b><span>${item.label}</span>`;
-      cdBox.append(div);
-    });
-
-    renderTodos();
-  </script>
-</body>
-</html>
+      align

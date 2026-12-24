@@ -4,111 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My College Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Patrick+Hand&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Patrick+Hand&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --desk: #3c3a35;
-    --page: #f5f0e1;
-    --page-edge: #e8e0c9;
-    --pink: #df6c8b;
-    --pink-dark: #c45170;
-    --ink: #4a3f35;
-    --coral: #d96b52;
-    --cream: #fffdf7;
+    --navy: #142850;
+    --navy-light: #27496d;
+    --navy-pale: #dae2f0;
+    --paper: #faf9f5;
+    --grid: #cbd5e1;
+    --ink: #111827;
+    --white: #ffffff;
+    --tape: rgba(218, 226, 240, 0.78);
   }
 
   * { box-sizing: border-box; }
 
-  body {
+  html, body {
     margin: 0;
+    padding: 0;
+    width: 100%;
     min-height: 100vh;
     overflow-x: hidden;
     font-family: "Quicksand", sans-serif;
     font-weight: 700;
     color: var(--ink);
     text-align: center;
-    /* Cozy dark desk background with subtle diagonal pattern */
-    background:
-      radial-gradient(circle at 20% 20%, #4d4a43 0%, transparent 45%),
-      radial-gradient(circle at 80% 80%, #302e2a 0%, transparent 45%),
-      var(--desk);
-    padding: 14px 10px 36px;
+    /* Full-screen graph paper background */
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 20px 20px;
   }
 
-  /* Open-book / vintage menu sheet */
-  main {
-    position: relative;
-    max-width: 440px;
-    margin: auto;
-    background:
-      radial-gradient(#c9bfa5 0.6px, transparent 0.8px) 0 0/14px 14px,
-      linear-gradient(180deg, var(--page) 0%, #f2ead4 100%);
-    border: 6px solid var(--cream);
-    border-radius: 6px;
-    padding: 20px 18px 28px;
-    box-shadow:
-      -8px 10px 0 var(--pink),
-      0 14px 28px rgba(0, 0, 0, 0.35);
-  }
-
-  /* Decorative corner dots like a printed booklet */
-  main::before {
+  /* Spiral notebook binding along the left edge */
+  body::before {
     content: "";
-    position: absolute;
-    inset: 8px;
-    border: 1.5px solid rgba(223, 108, 139, 0.35);
-    border-radius: 3px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 24px;
+    z-index: 20;
     pointer-events: none;
+    background:
+      /* Notebook punch holes */
+      radial-gradient(circle at 18px 20px, var(--navy) 4.5px, transparent 5px) 0 0 / 24px 36px repeat-y,
+      /* Metal/dark spiral rings */
+      repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 16px,
+        #1e293b 16px,
+        #334155 20px,
+        #0f172a 23px,
+        transparent 23px,
+        transparent 36px
+      );
   }
 
-  section { display: none; position: relative; z-index: 2; }
-  section.show { display: block; }
-  a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; height: auto; }
-
-  /* Top dusty-pink ribbon banner (inspired by "MENU") */
-  .ribbon-wrap {
+  /* Main container — no outer card border so images can go edge-to-edge */
+  main {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0;
     position: relative;
-    margin: 4px -26px 14px;
   }
-  .ribbon {
-    background: var(--pink);
-    color: var(--cream);
-    padding: 10px 14px 12px;
-    border-radius: 3px;
-    box-shadow: 0 4px 0 var(--pink-dark);
-    transform: rotate(-1deg);
+
+  section {
+    display: none;
+    position: relative;
+    min-height: 100vh;
+    padding: 20px 16px 40px 32px; /* left space clears spiral rings */
+  }
+  section.show { display: block; }
+
+  /* Courses & Schedule sections remove padding so the PNG covers the full screen */
+  section#courses,
+  section#schedule {
+    padding: 0 0 36px 0;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; }
+
+  /* Full-screen edge-to-edge overview PNG */
+  .overview-img {
+    display: block;
+    width: 100vw;
+    max-width: 100%;
+    min-height: 100vh;      /* fills the entire phone screen first */
+    object-fit: cover;
+    object-position: top center;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    z-index: 25;            /* sits cleanly above the spiral binding */
+  }
+
+  /* Wrapper for buttons below the full-screen image */
+  .below-img {
+    padding: 20px 18px 20px 34px;
+  }
+
+  /* Bold zine / skate-UI cutout header */
+  .header-box {
+    display: inline-block;
+    position: relative;
+    background: var(--navy);
+    color: var(--white);
+    padding: 10px 18px 8px;
+    margin: 12px 0 6px;
+    transform: rotate(-2deg);
+    border: 3px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
   }
   h1, h2 {
     margin: 0;
-    font-family: "Fraunces", serif;
-    font-weight: 800;
-    letter-spacing: 1px;
+    font-family: "Anton", sans-serif;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    text-shadow: 2px 2px 0 rgba(74, 63, 53, 0.25);
+    line-height: 1.05;
   }
-  h1 { font-size: 36px; line-height: 1.05; }
-  h2 { font-size: 30px; line-height: 1.1; }
+  h1 { font-size: 38px; }
+  h2 { font-size: 32px; }
 
+  /* Taped note subtitle */
   .subtitle {
+    position: relative;
     display: inline-block;
-    margin: 0 0 18px;
-    padding: 4px 14px;
-    background: rgba(255, 253, 247, 0.75);
-    border: 1.5px dashed var(--pink);
-    border-radius: 99px;
+    margin: 12px 0 22px;
+    padding: 6px 14px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--navy-light);
     font-family: "Patrick Hand", cursive;
     font-size: 19px;
-    color: var(--coral);
-    letter-spacing: 0.4px;
+    color: var(--navy);
+    transform: rotate(1.5deg);
+  }
+  .subtitle::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 20%;
+    width: 60%;
+    height: 14px;
+    background: var(--tape);
+    border: 1px dashed rgba(20, 40, 80, 0.35);
+    transform: rotate(-2deg);
   }
 
-  /* 2-column mobile-friendly grid for your image/sticker buttons */
+  /* 2-column sticker button grid */
   .menu-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
-    margin: 8px 0 24px;
+    margin: 6px 0 24px;
   }
 
   .sticker {
@@ -116,32 +169,31 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 112px;
-    padding: 10px 8px;
-    background: var(--cream);
-    border: 2px dashed rgba(217, 107, 82, 0.45);
-    border-radius: 12px;
-    font-family: "Fraunces", serif;
-    font-weight: 800;
-    font-size: 20px;
-    color: var(--ink);
-    box-shadow: 3px 4px 0 rgba(74, 63, 53, 0.14);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    min-height: 108px;
+    padding: 12px 8px;
+    background: var(--white);
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--navy);
+    font-family: "Anton", sans-serif;
+    font-size: 24px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--navy);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
   }
   .sticker span.tag {
     display: block;
     font-family: "Patrick Hand", cursive;
     font-size: 14px;
-    font-weight: 400;
-    color: var(--coral);
+    letter-spacing: 0.5px;
+    color: var(--navy-light);
     margin-bottom: 2px;
-    text-transform: uppercase;
   }
-  .sticker:nth-child(odd) { transform: rotate(-1.5deg); }
-  .sticker:nth-child(even) { transform: rotate(1.5deg); }
-  .sticker:hover, .sticker:active {
-    transform: scale(1.04) rotate(0deg);
-    box-shadow: 2px 2px 0 rgba(74, 63, 53, 0.2);
+  .sticker:nth-child(odd) { transform: rotate(-2deg); }
+  .sticker:nth-child(even) { transform: rotate(2deg); }
+  .sticker:active {
+    transform: scale(0.97) rotate(0deg);
+    box-shadow: 2px 2px 0 var(--navy);
   }
 
   /* When a PNG image loads, it becomes a die-cut sticker */
@@ -155,13 +207,13 @@
   .sticker img {
     display: block;
     width: 100%;
-    max-width: 165px;
+    max-width: 170px;
     filter:
-      drop-shadow(2px 0 0 var(--cream))
-      drop-shadow(-2px 0 0 var(--cream))
-      drop-shadow(0 2px 0 var(--cream))
-      drop-shadow(0 -2px 0 var(--cream))
-      drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.18));
+      drop-shadow(2px 0 0 var(--white))
+      drop-shadow(-2px 0 0 var(--white))
+      drop-shadow(0 2px 0 var(--white))
+      drop-shadow(0 -2px 0 var(--white))
+      drop-shadow(3px 4px 0 var(--navy));
   }
 
   /* Optional corner deco stickers */
@@ -169,132 +221,113 @@
     position: absolute;
     width: 68px;
     pointer-events: none;
-    z-index: 4;
+    z-index: 6;
     filter:
-      drop-shadow(2px 0 0 var(--cream))
-      drop-shadow(-2px 0 0 var(--cream))
-      drop-shadow(0 2px 0 var(--cream))
-      drop-shadow(0 -2px 0 var(--cream));
+      drop-shadow(2px 0 0 var(--white))
+      drop-shadow(-2px 0 0 var(--white))
+      drop-shadow(0 2px 0 var(--white))
+      drop-shadow(0 -2px 0 var(--white))
+      drop-shadow(2px 3px 0 var(--ink));
   }
-  .d1 { top: -18px; right: -12px; transform: rotate(12deg); }
-  .d2 { top: 44%; left: -16px; transform: rotate(-14deg); }
+  .d1 { top: 6px; right: 8px; transform: rotate(12deg); }
+  .d2 { top: 48%; left: 10px; transform: rotate(-14deg); }
 
-  /* Receipt-style countdown ticket (inspired by the right strip) */
+  /* Zine note-box countdowns */
   .receipt {
     position: relative;
-    background: var(--cream);
-    margin: 22px 4px 6px;
-    padding: 18px 16px 26px;
+    background: var(--white);
+    border: 3px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--navy);
+    margin: 22px 2px 10px;
+    padding: 18px 14px 16px;
     text-align: left;
-    border-top: 2px dotted #cfc5ad;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-    transform: rotate(0.8deg);
+    transform: rotate(-0.8deg);
   }
-  /* Zig-zag torn bottom edge */
-  .receipt::after {
+  .receipt::before {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -10px;
-    height: 10px;
-    background:
-      linear-gradient(-45deg, transparent 7px, var(--cream) 0) 0 0/14px 10px repeat-x,
-      linear-gradient(45deg, transparent 7px, var(--cream) 0) 0 0/14px 10px repeat-x;
+    top: -11px;
+    right: 18px;
+    width: 64px;
+    height: 18px;
+    background: var(--tape);
+    border: 1px dashed rgba(20, 40, 80, 0.35);
+    transform: rotate(4deg);
   }
   .receipt-head {
-    text-align: center;
-    font-family: "Fraunces", serif;
+    display: inline-block;
+    background: var(--navy);
+    color: var(--white);
+    font-family: "Anton", sans-serif;
     font-size: 16px;
-    font-weight: 800;
     letter-spacing: 1.5px;
-    color: var(--ink);
-    border-bottom: 1.5px dashed #c8bea6;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
+    padding: 4px 10px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
   }
   .count {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    border-bottom: 1px dashed rgba(74, 63, 53, 0.22);
+    border-bottom: 2px dashed rgba(20, 40, 80, 0.25);
     padding: 7px 0;
     font-size: 15px;
   }
   .count:last-child { border-bottom: none; }
   .count b {
-    font-family: "Fraunces", serif;
-    font-size: 20px;
-    color: var(--coral);
-    white-space: nowrap;
-  }
-  .receipt-foot {
-    text-align: center;
-    margin-top: 12px;
-    font-family: "Patrick Hand", cursive;
-    font-size: 15px;
-    color: var(--pink-dark);
+    font-family: "Anton", sans-serif;
+    font-size: 22px;
+    color: var(--navy);
+    letter-spacing: 0.5px;
   }
 
   /* Sub-page buttons */
   .btn {
     display: block;
-    background: var(--cream);
-    border: 2px solid var(--ink);
-    box-shadow: 3px 3px 0 var(--pink);
-    border-radius: 10px;
+    background: var(--white);
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--navy);
     padding: 13px 12px;
     margin: 12px 0;
-    font-family: "Fraunces", serif;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--ink);
-    transition: transform 0.12s ease;
+    font-family: "Anton", sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--navy);
+    transition: transform 0.1s ease;
   }
-  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--pink); }
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--navy);
+  }
   .btn.back {
-    background: var(--pink);
-    color: var(--cream);
-    border-color: var(--pink-dark);
-    box-shadow: 3px 3px 0 rgba(74, 63, 53, 0.25);
-    margin-top: 22px;
-  }
-
-  /* Full-screen mobile overview images (Courses & Schedule) */
-  .overview-img {
-    display: block;
-    width: calc(100% + 36px);   /* stretches to the edges of the card */
-    margin: -20px -18px 18px;   /* removes top/side padding so it fills the screen */
-    max-height: 85vh;           /* about the height of your phone screen */
-    object-fit: cover;
-    object-position: top center;
-    border-bottom: 4px solid var(--pink);
-    border-radius: 0 0 8px 8px;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: 4px 4px 0 var(--ink);
+    margin-top: 20px;
   }
 
   /* To-do list */
-  form { display: flex; gap: 8px; margin-bottom: 12px; }
+  form { display: flex; gap: 8px; margin: 16px 0 12px; }
   input[type=text] {
     flex: 1;
     min-width: 0;
     padding: 11px 12px;
-    border: 2px solid var(--ink);
-    border-radius: 10px;
-    background: var(--cream);
+    border: 3px solid var(--ink);
+    background: var(--white);
     font: inherit;
     color: var(--ink);
   }
   button.add-btn, li button {
-    border: 2px solid var(--ink);
-    border-radius: 10px;
-    background: var(--pink);
-    color: var(--cream);
-    font-family: "Quicksand", sans-serif;
-    font-weight: 700;
-    font-size: 14px;
+    border: 3px solid var(--ink);
+    background: var(--navy);
+    color: var(--white);
+    font-family: "Anton", sans-serif;
+    letter-spacing: 1px;
+    font-size: 15px;
     padding: 9px 14px;
     cursor: pointer;
+    text-transform: uppercase;
   }
   ul { padding: 0; margin: 0; list-style: none; }
   li {
@@ -303,21 +336,21 @@
     align-items: center;
     text-align: left;
     margin: 9px 0;
-    background: var(--cream);
-    border-left: 4px solid var(--pink);
-    padding: 10px 10px;
-    border-radius: 6px;
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-left: 6px solid var(--navy);
+    padding: 10px;
+    box-shadow: 3px 3px 0 rgba(20, 40, 80, 0.2);
   }
   li span { flex: 1; overflow-wrap: anywhere; font-size: 15px; }
   li button {
-    background: #efe6d2;
-    color: var(--ink);
-    border-color: rgba(74, 63, 53, 0.4);
-    padding: 5px 9px;
+    background: var(--navy-pale);
+    color: var(--navy);
+    border: 2px solid var(--ink);
+    padding: 4px 8px;
     font-size: 12px;
   }
-  :checked + span { text-decoration: line-through; opacity: 0.5; }
+  :checked + span { text-decoration: line-through; opacity: 0.45; }
 </style>
 </head>
 <body>
@@ -328,11 +361,8 @@
   <img class="deco d1" src="deco1.png" alt="" onerror="this.remove()">
   <img class="deco d2" src="deco2.png" alt="" onerror="this.remove()">
 
-  <div class="ribbon-wrap">
-    <div class="ribbon">
-      <h1>College Hub</h1>
-    </div>
-  </div>
+  <div class="header-box"><h1>College Hub</h1></div>
+  <br>
   <div class="subtitle">Year 1, Sem 2 • Saint Louis University</div>
 
   <nav class="menu-grid">
@@ -355,31 +385,32 @@
   </nav>
 
   <div class="receipt">
-    <div class="receipt-head">SEMESTER GUIDE</div>
+    <div class="receipt-head">Countdowns</div>
     <div id="counts"></div>
-    <div class="receipt-foot">★ good luck this sem! ★</div>
   </div>
 </section>
 
 <section id="courses">
   <img class="overview-img" src="courses-overview.png" alt="Class Info overview">
-  <!-- Scroll down to see these buttons -->
-  <a class="btn" href="PASTE-LINK-HERE">Notes &amp; Syllabi</a>
- <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">Class Portal</a>
-  <a class="btn back" href="#home">Back to Menu</a>
+  <div class="below-img">
+    <a class="btn" href="PASTE-LINK-HERE">Notes &amp; Syllabi</a>
+    <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">Class Portal</a>
+    <a class="btn back" href="#home">Back to Menu</a>
+  </div>
 </section>
 
 <section id="schedule">
   <a href="https://calendar.google.com">
     <img class="overview-img" src="schedule.png" alt="My class schedule">
   </a>
-  <!-- Scroll down to see these buttons -->
-  <a class="btn" href="https://calendar.google.com">Open Google Calendar</a>
-  <a class="btn back" href="#home">Back to Menu</a>
+  <div class="below-img">
+    <a class="btn" href="https://calendar.google.com">Open Google Calendar</a>
+    <a class="btn back" href="#home">Back to Menu</a>
+  </div>
 </section>
 
 <section id="todo">
-  <div class="ribbon-wrap"><div class="ribbon"><h2>To-Do List</h2></div></div>
+  <div class="header-box"><h2>To-Do List</h2></div>
   <form id="add">
     <input type="text" id="task" placeholder="Add a new task..." aria-label="New task" required>
     <button class="add-btn">Add</button>
@@ -389,7 +420,7 @@
 </section>
 
 <section id="photos">
-  <div class="ribbon-wrap"><div class="ribbon"><h2>Photo Diary</h2></div></div>
+  <div class="header-box"><h2>Photo Diary</h2></div>
   <a class="btn" href="PASTE-LINK-HERE">Open Weekly Photos</a>
   <a class="btn back" href="#home">Back to Menu</a>
 </section>

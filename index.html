@@ -1,506 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My College Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Patrick+Hand&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-<style>
-  @font-face {
-  font-family: "SephoraAndHayden";
-  src: url("./SephoraAndHayden.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-  :root {
-    --navy: #142850;
-    --navy-light: #27496d;
-    --navy-pale: #dae2f0;
-    --paper: #faf9f5;
-    --grid: #cbd5e1;
-    --ink: #111827;
-    --white: #ffffff;
-    --tape: rgba(218, 226, 240, 0.78);
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Hub • Saint Louis University</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Patrick+Hand&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: "SephoraAndHayden";
+      src: url("./sephora-hayden.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
 
-  * { box-sizing: border-box; }
+    :root {
+      --bg: #f6f4ee;
+      --grid: rgba(20, 40, 80, 0.14);
+      --ink: #142850;
+      --navy: #142850;
+      --navy-light: #2d5599;
+      --white: #ffffff;
+      --accent: #f3d26b;
+      --high: #c93b2b;
+      --med: #d18b1c;
+      --low: #2b6cb0;
+    }
 
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100vh;
-    overflow-x: hidden;
-    font-family: "Quicksand", sans-serif;
-    font-weight: 700;
-    color: var(--ink);
-    text-align: center;
-    /* Full-screen graph paper background */
-    background-color: var(--paper);
-    background-image:
-      linear-gradient(to right, var(--grid) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-    background-size: 20px 20px;
-  }
+    * {
+      box-sizing: border-box;
+    }
 
-  /* Spiral notebook binding along the left edge */
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 24px;
-    z-index: 20;
-    pointer-events: none;
-    background:
-      /* Notebook punch holes */
-      radial-gradient(circle at 18px 20px, var(--navy) 4.5px, transparent 5px) 0 0 / 24px 36px repeat-y,
-      /* Metal/dark spiral rings */
-      repeating-linear-gradient(
-        180deg,
-        transparent 0px,
-        transparent 16px,
-        #1e293b 16px,
-        #334155 20px,
-        #0f172a 23px,
-        transparent 23px,
-        transparent 36px
+    body {
+      margin: 0;
+      padding: 20px 14px 48px;
+      color: var(--ink);
+      font-family: "Quicksand", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 24px,
+          rgba(20, 40, 80, 0.05) 25px
+        );
+      background-size: 20px 20px, 20px 20px, 100% 25px;
+      min-height: 100vh;
+    }
+
+    .notebook {
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px 18px 28px 34px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2.5px solid var(--navy);
+      box-shadow: 7px 7px 0 var(--navy);
+    }
+
+    .spiral {
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      left: 8px;
+      width: 16px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        var(--navy) 0,
+        var(--navy) 6px,
+        transparent 6px,
+        transparent 22px
       );
-  }
+      border-radius: 8px;
+    }
 
-  /* Main container — no outer card border so images can go edge-to-edge */
-  main {
-    width: 100%;
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 0;
-    position: relative;
-  }
+    section {
+      display: none;
+    }
 
-  section {
-    display: none;
-    position: relative;
-    min-height: 100vh;
-    padding: 20px 16px 40px 32px; /* left space clears spiral rings */
-  }
-  section.show { display: block; }
+    section.active,
+    section:target {
+      display: block;
+    }
 
-  /* Courses & Schedule sections remove padding so the PNG covers the full screen */
-  section#courses,
-  section#schedule {
-    padding: 0 0 36px 0;
-  }
+    body:has(section:target) #home:not(:target) {
+      display: none;
+    }
 
-  a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; }
+    .deco {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      max-width: 96px;
+      opacity: 0.9;
+    }
 
-  /* Full-screen edge-to-edge overview PNG */
-  .overview-img {
-    display: block;
-    width: 100vw;
-    max-width: 100%;
-    min-height: 100vh;      /* fills the entire phone screen first */
-    object-fit: cover;
-    object-position: top center;
-    margin: 0;
-    padding: 0;
-    position: relative;
-    z-index: 25;            /* sits cleanly above the spiral binding */
-  }
+    .deco-1 {
+      top: 12px;
+      right: 12px;
+      transform: rotate(8deg);
+    }
 
-  /* Wrapper for buttons below the full-screen image */
-  .below-img {
-    padding: 20px 18px 20px 34px;
-  }
+    .deco-2 {
+      bottom: 14px;
+      right: 14px;
+      transform: rotate(-9deg);
+    }
 
-  /* Bold zine / skate-UI cutout header */
-  .header-box {
-    display: inline-block;
-    position: relative;
-    background: var(--navy);
-    color: var(--white);
-    padding: 10px 18px 8px;
-    margin: 12px 0 6px;
-    transform: rotate(-2deg);
-    border: 3px solid var(--ink);
-    box-shadow: 5px 5px 0 var(--ink);
-  }
-  h1, h2 {
-    margin: 0;
-    font-family: "Anton", sans-serif;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    line-height: 1.05;
-  }
-  h1 { font-size: 38px; }
-  h2 { font-size: 32px; }
+    .header-box {
+      display: inline-block;
+      padding: 8px 14px;
+      background: var(--navy);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--accent);
+      transform: rotate(-1.5deg);
+    }
 
-  /* Taped note subtitle */
-.subtitle {
-  position: relative;
-  display: inline-block;
-  margin: 12px 0 22px;
-  padding: 6px 14px;
-  background: var(--white);
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--navy-light);
-  font-family: "SephoraAndHayden", "Patrick Hand", cursive;
-  font-size: 20px;
-  color: var(--navy);
-  transform: rotate(1.5deg);
-}
-  .subtitle::before {
-    content: "";
-    position: absolute;
-    top: -10px;
-    left: 20%;
-    width: 60%;
-    height: 14px;
-    background: var(--tape);
-    border: 1px dashed rgba(20, 40, 80, 0.35);
-    transform: rotate(-2deg);
-  }
+    h1, h2 {
+      margin: 0;
+      font-family: "Anton", sans-serif;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
 
-  /* 2-column sticker button grid */
-  .menu-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin: 6px 0 24px;
-  }
+    h1 {
+      font-size: 30px;
+      line-height: 1.05;
+    }
 
-  .sticker {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 108px;
-    padding: 12px 8px;
-    background: var(--white);
-    border: 3px solid var(--ink);
-    box-shadow: 4px 4px 0 var(--navy);
-    font-family: "Anton", sans-serif;
-    font-size: 24px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--navy);
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-  }
-  .sticker span.tag {
-    display: block;
-    font-family: "Patrick Hand", cursive;
-    font-size: 14px;
-    letter-spacing: 0.5px;
-    color: var(--navy-light);
-    margin-bottom: 2px;
-  }
-  .sticker:nth-child(odd) { transform: rotate(-2deg); }
-  .sticker:nth-child(even) { transform: rotate(2deg); }
-  .sticker:active {
-    transform: scale(0.97) rotate(0deg);
-    box-shadow: 2px 2px 0 var(--navy);
-  }
+    h2 {
+      font-size: 23px;
+      line-height: 1.1;
+    }
 
-  /* When a PNG image loads, it becomes a die-cut sticker */
-  .sticker.has-img {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-    min-height: 0;
-  }
-  .sticker img {
-    display: block;
-    width: 100%;
-    max-width: 170px;
-    filter:
-      drop-shadow(2px 0 0 var(--white))
-      drop-shadow(-2px 0 0 var(--white))
-      drop-shadow(0 2px 0 var(--white))
-      drop-shadow(0 -2px 0 var(--white))
-      drop-shadow(3px 4px 0 var(--navy));
-  }
+    .subtitle {
+      position: relative;
+      display: inline-block;
+      margin: 12px 0 22px;
+      padding: 6px 14px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--navy-light);
+      font-family: "SephoraAndHayden", "Patrick Hand", cursive;
+      font-size: 22px;
+      color: var(--navy);
+      transform: rotate(1.5deg);
+    }
 
-  /* Optional corner deco stickers */
-  .deco {
-    position: absolute;
-    width: 68px;
-    pointer-events: none;
-    z-index: 6;
-    filter:
-      drop-shadow(2px 0 0 var(--white))
-      drop-shadow(-2px 0 0 var(--white))
-      drop-shadow(0 2px 0 var(--white))
-      drop-shadow(0 -2px 0 var(--white))
-      drop-shadow(2px 3px 0 var(--ink));
-  }
-  .d1 { top: 6px; right: 8px; transform: rotate(12deg); }
-  .d2 { top: 48%; left: 10px; transform: rotate(-14deg); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
 
-  /* Zine note-box countdowns */
-  .receipt {
-    position: relative;
-    background: var(--white);
-    border: 3px solid var(--ink);
-    box-shadow: 5px 5px 0 var(--navy);
-    margin: 22px 2px 10px;
-    padding: 18px 14px 16px;
-    text-align: left;
-    transform: rotate(-0.8deg);
-  }
-  .receipt::before {
-    content: "";
-    position: absolute;
-    top: -11px;
-    right: 18px;
-    width: 64px;
-    height: 18px;
-    background: var(--tape);
-    border: 1px dashed rgba(20, 40, 80, 0.35);
-    transform: rotate(4deg);
-  }
-  .receipt-head {
-    display: inline-block;
-    background: var(--navy);
-    color: var(--white);
-    font-family: "Anton", sans-serif;
-    font-size: 16px;
-    letter-spacing: 1.5px;
-    padding: 4px 10px;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-  }
-  .count {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-bottom: 2px dashed rgba(20, 40, 80, 0.25);
-    padding: 7px 0;
-    font-size: 15px;
-  }
-  .count:last-child { border-bottom: none; }
-  .count b {
-    font-family: "Anton", sans-serif;
-    font-size: 22px;
-    color: var(--navy);
-    letter-spacing: 0.5px;
-  }
+    .img-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--navy);
+      text-decoration: none;
+      color: var(--navy);
+      font-family: "Anton", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
 
-  /* Sub-page buttons */
-  .btn {
-    display: block;
-    background: var(--white);
-    border: 3px solid var(--ink);
-    box-shadow: 4px 4px 0 var(--navy);
-    padding: 13px 12px;
-    margin: 12px 0;
-    font-family: "Anton", sans-serif;
-    font-size: 20px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--navy);
-    transition: transform 0.1s ease;
-  }
-  .btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--navy);
-  }
-  .btn.back {
-    background: var(--navy);
-    color: var(--white);
-    box-shadow: 4px 4px 0 var(--ink);
-    margin-top: 20px;
-  }
+    .img-btn img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      border: 1.5px solid var(--ink);
+      display: block;
+    }
 
-/* To-do list */
-</style>
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 14px;
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--navy);
+      text-align: center;
+      text-decoration: none;
+      font-family: "Anton", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .btn.back {
+      margin-top: 18px;
+      background: var(--accent);
+    }
+
+    .overview-img {
+      width: 100%;
+      margin-top: 12px;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--navy);
+      cursor: zoom-in;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10, 20, 40, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border: 3px solid var(--white);
+    }
+
+    .todo-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .todo-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    input, select {
+      padding: 9px 10px;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+    }
+
+    button.add-btn, li button {
+      padding: 9px 12px;
+      border: 2px solid var(--ink);
+      background: var(--navy);
+      color: var(--white);
+      font-family: "Anton", sans-serif;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    ul.todo-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    ul.todo-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-left-width: 7px;
+    }
+
+    li.prio-high { border-left-color: var(--high); }
+    li.prio-med { border-left-color: var(--med); }
+    li.prio-low { border-left-color: var(--low); }
+    li.done span.task-text { text-decoration: line-through; opacity: 0.6; }
+
+    .countdowns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .count {
+      padding: 10px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--navy-light);
+      text-align: center;
+    }
+
+    .count b {
+      display: block;
+      font-family: "Anton", sans-serif;
+      font-size: 24px;
+      color: var(--navy);
+    }
+  </style>
 </head>
 <body>
-<main>
+  <img class="deco deco-1" src="./deco1.png" alt="" onerror="this.style.display='none'">
+  <img class="deco deco-2" src="./deco2.png" alt="" onerror="this.style.display='none'">
 
-<section id="home">
-  <!-- Optional corner doodles: upload deco1.png and deco2.png -->
-  <img class="deco d1" src="deco1.png" alt="" onerror="this.remove()">
-  <img class="deco d2" src="deco2.png" alt="" onerror="this.remove()">
+  <main class="notebook">
+    <div class="spiral" aria-hidden="true"></div>
 
-  <div class="header-box"><h1>College Hub</h1></div>
-  <br>
-  <div class="subtitle">Year 1, Sem 2 • Saint Louis University</div>
+    <section id="home" class="active">
+      <div class="header-box"><h1>Student Hub</h1></div>
+      <div class="subtitle">Year 1, Sem 2 • Saint Louis University</div>
 
-  <nav class="menu-grid">
-    <a class="sticker" href="#courses">
-      <div class="label"><span class="tag">Notes</span>Courses</div>
-      <img src="btn-courses.png" alt="Courses" onload="this.previousElementSibling.remove();this.parentElement.classList.add('has-img')" onerror="this.remove()">
-    </a>
-    <a class="sticker" href="#schedule">
-      <div class="label"><span class="tag">Timetable</span>Schedule</div>
-      <img src="btn-schedule.png" alt="Schedule" onload="this.previousElementSibling.remove();this.parentElement.classList.add('has-img')" onerror="this.remove()">
-    </a>
-    <a class="sticker" href="#todo">
-      <div class="label"><span class="tag">Tasks</span>To-Do</div>
-      <img src="btn-todo.png" alt="To-Do" onload="this.previousElementSibling.remove();this.parentElement.classList.add('has-img')" onerror="this.remove()">
-    </a>
-    <a class="sticker" href="#photos">
-      <div class="label"><span class="tag">Archive</span>Photos</div>
-      <img src="btn-photos.png" alt="Photos" onload="this.previousElementSibling.remove();this.parentElement.classList.add('has-img')" onerror="this.remove()">
-    </a>
-  </nav>
+      <div class="menu-grid">
+        <a class="img-btn" href="#courses">
+          <img src="./btn-courses.png" alt="Courses" onerror="this.style.display='none'">
+          <span>Courses</span>
+        </a>
+        <a class="img-btn" href="#schedule">
+          <img src="./btn-schedule.png" alt="Schedule" onerror="this.style.display='none'">
+          <span>Schedule</span>
+        </a>
+        <a class="img-btn" href="#todo">
+          <img src="./btn-todo.png" alt="To-Do" onerror="this.style.display='none'">
+          <span>To-Do</span>
+        </a>
+        <a class="img-btn" href="#photos">
+          <img src="./btn-photos.png" alt="Photos" onerror="this.style.display='none'">
+          <span>Photos</span>
+        </a>
+      </div>
 
-  <div class="receipt">
-    <div class="receipt-head">Countdowns</div>
-    <div id="counts"></div>
+      <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">SLU Class Portal</a>
+      <a class="btn" id="gcal-link" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener">Open Google Calendar</a>
+
+      <div class="countdowns" id="countdowns"></div>
+    </section>
+
+    <section id="courses">
+      <div class="header-box"><h2>Courses & Notes</h2></div>
+      <img class="overview-img" src="./courses-overview.png" alt="Courses Overview" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
+      <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">Open SLU Class Portal</a>
+      <a class="btn back" href="#home">Back to Menu</a>
+    </section>
+
+    <section id="schedule">
+      <div class="header-box"><h2>Schedule</h2></div>
+      <img class="overview-img" src="./schedule.png" alt="Schedule Overview" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
+      <a class="btn" id="gcal-link-sub" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener">Open Google Calendar</a>
+      <a class="btn back" href="#home">Back to Menu</a>
+    </section>
+
+    <section id="todo">
+      <div class="header-box"><h2>To-Do List</h2></div>
+      <div class="todo-row">
+        <input id="todo-input" type="text" placeholder="Add task or requirement...">
+        <button class="add-btn" type="button" onclick="addTodo()">Add</button>
+      </div>
+      <div class="todo-controls">
+        <input id="todo-due" type="date">
+        <select id="todo-prio">
+          <option value="high">High</option>
+          <option value="med" selected>Med</option>
+          <option value="low">Low</option>
+        </select>
+        <button class="add-btn" type="button" onclick="sortTodos()">Sort</button>
+      </div>
+      <ul class="todo-list" id="todo-list"></ul>
+      <a class="btn back" href="#home">Back to Menu</a>
+    </section>
+
+    <section id="photos">
+      <div class="header-box"><h2>Photo Diary</h2></div>
+      <p style="margin-top:12px;">On hold for now—your notebook hub is ready whenever you want to wire up your folder links.</p>
+      <a class="btn back" href="#home">Back to Menu</a>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Full-screen preview">
   </div>
-</section>
 
-<section id="courses">
-  <img class="overview-img" src="courses-overview.png" alt="Class Info overview">
-  <div class="below-img">
-    <a class="btn" href="PASTE-LINK-HERE">Notes &amp; Syllabi</a>
-    <a class="btn" href="https://webportal.slu.edu.ph/students/classsched" target="_blank" rel="noopener">Class Portal</a>
-    <a class="btn back" href="#home">Back to Menu</a>
-  </div>
-</section>
+  <script>
+    const GOOGLE_CALENDAR_CID_URL = "https://calendar.google.com/calendar/";
+    document.querySelectorAll("#gcal-link, #gcal-link-sub").forEach(a => a.href = GOOGLE_CALENDAR_CID_URL);
 
-<section id="schedule">
-  <a href="https://calendar.google.com/calendar/u/1?cid=Y182MGVhNjk0NjhlYzE1NjA4YWJjNDQzYzQ2MzZlMDk5MmQ5Y2FkZTgwOTZhNGJlNDY0ZjNkMDA5MGY4ZjFjNGUyQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20" target="_blank" rel="noopener">
-    <img class="overview-img" src="schedule.png" alt="My class schedule">
-  </a>
-  <div class="below-img">
-    <a class="btn" href="https://calendar.google.com/calendar/u/1?cid=Y182MGVhNjk0NjhlYzE1NjA4YWJjNDQzYzQ2MzZlMDk5MmQ5Y2FkZTgwOTZhNGJlNDY0ZjNkMDA5MGY4ZjFjNGUyQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20" target="_blank" rel="noopener">Open Google Calendar</a>
-    <a class="btn back" href="#home">Back to Menu</a>
-  </div>
-</section>
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
 
-<section id="todo">
-  <div class="header-box"><h2>To-Do List</h2></div>
-  <form id="add">
-    <input type="text" id="task" placeholder="Add a new task..." aria-label="New task" required>
-    <div class="todo-row">
-      <input type="date" id="due" aria-label="Due date">
-      <select id="prio" aria-label="Priority">
-        <option value="high">High (Red)</option>
-        <option value="med" selected>Medium (Amber)</option>
-        <option value="low">Low (Blue)</option>
-      </select>
-    </div>
-    <button class="add-btn">Add Task</button>
-  </form>
-  <ul id="list"></ul>
-  <a class="btn back" href="#home">Back to Menu</a>
-</section>
+    const STORAGE_KEY = "slu_hub_todos_v1";
+    const PRIO_RANK = { high: 0, med: 1, low: 2 };
+    let todos = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 
-<section id="photos">
-  <div class="header-box"><h2>Photo Diary</h2></div>
-  <a class="btn" href="PASTE-LINK-HERE">Open Weekly Photos</a>
-  <a class="btn back" href="#home">Back to Menu</a>
-</section>
+    function saveTodos() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+    }
 
-</main>
-<script>
-// COUNTDOWNS: change the names and dates (year-month-day)
-const events = [
-  ["Prelims", "2027-02-16"],
-  ["Holy Week break", "2027-03-25"],
-  ["Midterms", "2027-04-05"],
-  ["Finals", "2027-05-17"],
-  ["End of 1st year", "2027-05-22"]
-];
-const now = new Date();
-const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-document.getElementById("counts").innerHTML = events.map(([name, date]) => {
-  const d = (Date.parse(date) - today) / 86400000;
-  return `<div class="count"><span>Days to ${name}</span><b>${d > 0 ? d + "d" : d === 0 ? "Today" : "Done"}</b></div>`;
-}).join("");
+    function renderTodos() {
+      const list = document.getElementById("todo-list");
+      list.innerHTML = "";
+      todos.forEach((t, i) => {
+        const li = document.createElement("li");
+        li.className = `prio-${t.prio || "med"} ${t.done ? "done" : ""}`;
+        const meta = t.due ? ` (${t.due})` : "";
+        li.innerHTML = `
+          <span class="task-text" onclick="toggleTodo(${i})" style="cursor:pointer;">${escapeHtml(t.text)}${meta}</span>
+          <button type="button" onclick="deleteTodo(${i})">Done</button>
+        `;
+        list.append(li);
+      });
+    }
 
-// PAGES
-function showPage() {
-  const id = location.hash.slice(1) || "home";
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("show", s.id === id));
-  scrollTo(0, 0);
-}
-addEventListener("hashchange", showPage);
-showPage();
+    function addTodo() {
+      const input = document.getElementById("todo-input");
+      const due = document.getElementById("todo-due").value;
+      const prio = document.getElementById("todo-prio").value;
+      const text = input.value.trim();
+      if (!text) return;
+      todos.push({ text, due, prio, done: false });
+      input.value = "";
+      saveTodos();
+      renderTodos();
+    }
 
-// TO-DO (saved in this browser only, sorted by priority & due date)
-let tasks = [];
-try { tasks = JSON.parse(localStorage.getItem("tasks")) || []; } catch (e) {}
-const list = document.getElementById("list");
-const prioRank = { high: 1, med: 2, low: 3 };
+    function toggleTodo(i) {
+      todos[i].done = !todos[i].done;
+      saveTodos();
+      renderTodos();
+    }
 
-function draw() {
-  list.innerHTML = "";
-  tasks.sort((a, b) => {
-    if (a.done !== b.done) return a.done - b.done;
-    const pDiff = (prioRank[a.prio] || 2) - (prioRank[b.prio] || 2);
-    if (pDiff !== 0) return pDiff;
-    return (a.due || "9999-99-99").localeCompare(b.due || "9999-99-99");
-  });
+    function deleteTodo(i) {
+      todos.splice(i, 1);
+      saveTodos();
+      renderTodos();
+    }
 
-  tasks.forEach((t, i) => {
-    const li = document.createElement("li");
-    li.className = `prio-${t.prio || "med"}`;
+    function sortTodos() {
+      todos.sort((a, b) => {
+        const pDiff = (PRIO_RANK[a.prio] ?? 1) - (PRIO_RANK[b.prio] ?? 1);
+        if (pDiff !== 0) return pDiff;
+        return (a.due || "9999-99-99").localeCompare(b.due || "9999-99-99");
+      });
+      saveTodos();
+      renderTodos();
+    }
 
-    const box = document.createElement("input");
-    box.type = "checkbox";
-    box.checked = t.done;
-    box.onchange = () => { t.done = box.checked; save(); };
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
 
-    const info = document.createElement("div");
-    info.className = "task-info";
+    const TARGETS = [
+      { label: "Finals Week", date: "2027-05-15" },
+      { label: "Sem Break", date: "2027-06-01" }
+    ];
+    const cdBox = document.getElementById("countdowns");
+    const now = new Date();
+    TARGETS.forEach(item => {
+      const diff = Math.ceil((new Date(item.date + "T00:00:00") - now) / 86400000);
+      const div = document.createElement("div");
+      div.className = "count";
+      div.innerHTML = `<b>${diff > 0 ? diff + "d" : "Today"}</b><span>${item.label}</span>`;
+      cdBox.append(div);
+    });
 
-    const title = document.createElement("span");
-    title.className = "task-title";
-    title.textContent = t.text;
-
-    const meta = document.createElement("span");
-    meta.className = "task-meta";
-    const label = t.prio === "high" ? "HIGH" : t.prio === "low" ? "LOW" : "MED";
-    meta.textContent = t.due ? `${label} • Due ${t.due}` : label;
-
-    info.append(title, meta);
-
-    const del = document.createElement("button");
-    del.textContent = "Done";
-    del.onclick = () => { tasks.splice(i, 1); save(); };
-
-    li.append(box, info, del);
-    list.append(li);
-  });
-}
-
-function save() {
-  try { localStorage.setItem("tasks", JSON.stringify(tasks)); } catch (e) {}
-  draw();
-}
-
-document.getElementById("add").onsubmit = e => {
-  e.preventDefault();
-  const input = document.getElementById("task");
-  const due = document.getElementById("due");
-  const prio = document.getElementById("prio");
-  tasks.push({
-    text: input.value.trim(),
-    due: due.value,
-    prio: prio.value,
-    done: false
-  });
-  input.value = "";
-  due.value = "";
-  prio.value = "med";
-  save();
-};
-draw();
-}
-document.getElementById("add").onsubmit = e => {
-  e.preventDefault();
-  const input = document.getElementById("task");
-  tasks.push({ text: input.value, done: false });
-  input.value = "";
-  save();
-};
-draw();
-</script>
+    renderTodos();
+  </script>
 </body>
 </html>

@@ -307,50 +307,7 @@
     margin-top: 20px;
   }
 
-  /* To-do list */
-  form { display: flex; gap: 8px; margin: 16px 0 12px; }
-  input[type=text] {
-    flex: 1;
-    min-width: 0;
-    padding: 11px 12px;
-    border: 3px solid var(--ink);
-    background: var(--white);
-    font: inherit;
-    color: var(--ink);
-  }
-  button.add-btn, li button {
-    border: 3px solid var(--ink);
-    background: var(--navy);
-    color: var(--white);
-    font-family: "Anton", sans-serif;
-    letter-spacing: 1px;
-    font-size: 15px;
-    padding: 9px 14px;
-    cursor: pointer;
-    text-transform: uppercase;
-  }
-  ul { padding: 0; margin: 0; list-style: none; }
-  li {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    text-align: left;
-    margin: 9px 0;
-    background: var(--white);
-    border: 2px solid var(--ink);
-    border-left: 6px solid var(--navy);
-    padding: 10px;
-    box-shadow: 3px 3px 0 rgba(20, 40, 80, 0.2);
-  }
-  li span { flex: 1; overflow-wrap: anywhere; font-size: 15px; }
-  li button {
-    background: var(--navy-pale);
-    color: var(--navy);
-    border: 2px solid var(--ink);
-    padding: 4px 8px;
-    font-size: 12px;
-  }
-  :checked + span { text-decoration: line-through; opacity: 0.45; }
+/* To-do list */
 </style>
 </head>
 <body>
@@ -413,7 +370,15 @@
   <div class="header-box"><h2>To-Do List</h2></div>
   <form id="add">
     <input type="text" id="task" placeholder="Add a new task..." aria-label="New task" required>
-    <button class="add-btn">Add</button>
+    <div class="todo-row">
+      <input type="date" id="due" aria-label="Due date">
+      <select id="prio" aria-label="Priority">
+        <option value="high">High (Red)</option>
+        <option value="med" selected>Medium (Amber)</option>
+        <option value="low">Low (Blue)</option>
+      </select>
+    </div>
+    <button class="add-btn">Add Task</button>
   </form>
   <ul id="list"></ul>
   <a class="btn back" href="#home">Back to Menu</a>
@@ -451,30 +416,75 @@ function showPage() {
 addEventListener("hashchange", showPage);
 showPage();
 
-// TO-DO (saved in this browser only)
+// TO-DO (saved in this browser only, sorted by priority & due date)
 let tasks = [];
 try { tasks = JSON.parse(localStorage.getItem("tasks")) || []; } catch (e) {}
 const list = document.getElementById("list");
+const prioRank = { high: 1, med: 2, low: 3 };
+
 function draw() {
   list.innerHTML = "";
+  tasks.sort((a, b) => {
+    if (a.done !== b.done) return a.done - b.done;
+    const pDiff = (prioRank[a.prio] || 2) - (prioRank[b.prio] || 2);
+    if (pDiff !== 0) return pDiff;
+    return (a.due || "9999-99-99").localeCompare(b.due || "9999-99-99");
+  });
+
   tasks.forEach((t, i) => {
     const li = document.createElement("li");
+    li.className = `prio-${t.prio || "med"}`;
+
     const box = document.createElement("input");
     box.type = "checkbox";
     box.checked = t.done;
     box.onchange = () => { t.done = box.checked; save(); };
-    const text = document.createElement("span");
-    text.textContent = t.text;
+
+    const info = document.createElement("div");
+    info.className = "task-info";
+
+    const title = document.createElement("span");
+    title.className = "task-title";
+    title.textContent = t.text;
+
+    const meta = document.createElement("span");
+    meta.className = "task-meta";
+    const label = t.prio === "high" ? "HIGH" : t.prio === "low" ? "LOW" : "MED";
+    meta.textContent = t.due ? `${label} • Due ${t.due}` : label;
+
+    info.append(title, meta);
+
     const del = document.createElement("button");
     del.textContent = "Done";
     del.onclick = () => { tasks.splice(i, 1); save(); };
-    li.append(box, text, del);
+
+    li.append(box, info, del);
     list.append(li);
   });
 }
+
 function save() {
   try { localStorage.setItem("tasks", JSON.stringify(tasks)); } catch (e) {}
   draw();
+}
+
+document.getElementById("add").onsubmit = e => {
+  e.preventDefault();
+  const input = document.getElementById("task");
+  const due = document.getElementById("due");
+  const prio = document.getElementById("prio");
+  tasks.push({
+    text: input.value.trim(),
+    due: due.value,
+    prio: prio.value,
+    done: false
+  });
+  input.value = "";
+  due.value = "";
+  prio.value = "med";
+  save();
+};
+draw();
 }
 document.getElementById("add").onsubmit = e => {
   e.preventDefault();

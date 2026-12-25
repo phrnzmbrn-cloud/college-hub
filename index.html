@@ -335,6 +335,34 @@
       h1 { font-size: 28px; }
       .subtitle { font-size: 20px; }
     }
+/* 1. Define the upward float animation */
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Apply it to your buttons */
+.nav-card,
+.btn {
+  opacity: 0;
+  animation: floatUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3. Stagger the timing so they pop in sequentially */
+.menu-grid .nav-card:nth-child(1) { animation-delay: 0.08s; }
+.menu-grid .nav-card:nth-child(2) { animation-delay: 0.16s; }
+.menu-grid .nav-card:nth-child(3) { animation-delay: 0.24s; }
+.menu-grid .nav-card:nth-child(4) { animation-delay: 0.32s; }
+.countdown-panel {
+  opacity: 0;
+  animation: floatUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
   </style>
 </head>
 <body>
